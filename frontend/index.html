@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Screener | Smart Hiring Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">🤖</div>
+            <h1>Smart Resume Screening System</h1>
+            <p class="subtitle">AI-Powered Hiring Intelligence • Rank • Analyze • Match</p>
+        </div>
+
+        <div class="stats-bar" id="statsBar">
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <div>
+                    <div class="stat-value" id="candidateCount">0</div>
+                    <div class="stat-label">Candidates</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-chart-line"></i>
+                <div>
+                    <div class="stat-value" id="modelStatus">Ready</div>
+                    <div class="stat-label">AI Model</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-server"></i>
+                <div>
+                    <div class="stat-value" id="serverStatus">Online</div>
+                    <div class="stat-label">Server</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-code"></i>
+                <div>
+                    <div class="stat-value" id="uniqueSkillsCount">0</div>
+                    <div class="stat-label">Unique Skills</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- Upload Resume Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <div class="card-title">Upload Resume</div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Candidate Name</label>
+                    <input type="text" id="candidateName" placeholder="e.g., John Doe">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-file-alt"></i> Resume File</label>
+                    <div class="file-upload" id="fileUploadZone">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload or drag and drop</p>
+                        <small>Supports: PDF, DOCX, TXT (Max 5MB)</small>
+                        <input type="file" id="resumeFile" style="display: none" accept=".pdf,.docx,.txt">
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="uploadResume()">
+                    <i class="fas fa-cloud-upload-alt"></i> Upload Resume
+                </button>
+                <div id="uploadStatus"></div>
+            </div>
+
+            <!-- Job Description & Ranking Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="card-title">Job Description</div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-tasks"></i> Job Requirements</label>
+                    <textarea id="jobDescription" placeholder="Paste job description here...&#10;&#10;Example:&#10;Looking for a Python Developer with:&#10;- 3+ years Python experience&#10;- Machine Learning knowledge&#10;- AWS cloud skills&#10;- REST API development"></textarea>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-chart-line"></i> Ranking Model</label>
+                    <select id="rankingModel">
+                        <option value="true">Hybrid (Semantic + TF-IDF) - Recommended</option>
+                        <option value="false">TF-IDF Only (Faster)</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="rankCandidates()">
+                    <i class="fas fa-chart-line"></i> Rank Candidates
+                </button>
+                <button class="btn btn-secondary" onclick="optimizeJobDescription()" style="margin-top: 10px;">
+                    <i class="fas fa-magic"></i> Optimize Job Description
+                </button>
+            </div>
+
+            <!-- Skill Analysis Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="card-title">Skill Analysis</div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-id-card"></i> Select Candidate</label>
+                    <select id="candidateSelect">
+                        <option value="">Loading candidates...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-search"></i> Job Description (for analysis)</label>
+                    <textarea id="analysisJobDesc" placeholder="Enter job description for skill matching..."></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="analyzeSkills()">
+                    <i class="fas fa-chart-pie"></i> Analyze Skills
+                </button>
+                <button class="btn btn-secondary" onclick="refreshCandidates()">
+                    <i class="fas fa-sync-alt"></i> Refresh List
+                </button>
+            </div>
+        </div>
+
+        <!-- New Advanced Features Section -->
+        <div class="grid" style="margin-top: 30px;">
+            <!-- Compare Candidates Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <div class="card-title">Compare Candidates</div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Candidate 1</label>
+                    <select id="compareCandidate1">
+                        <option value="">Select candidate</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Candidate 2</label>
+                    <select id="compareCandidate2">
+                        <option value="">Select candidate</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-briefcase"></i> Job Description</label>
+                    <textarea id="compareJobDesc" rows="3" placeholder="Enter job description for comparison..."></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="compareCandidates()">
+                    <i class="fas fa-balance-scale"></i> Compare Now
+                </button>
+            </div>
+
+            <!-- Explainable AI Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="card-title">Explainable AI</div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-id-card"></i> Select Candidate</label>
+                    <select id="explainCandidateSelect">
+                        <option value="">Select candidate to explain</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-briefcase"></i> Job Description</label>
+                    <textarea id="explainJobDesc" rows="3" placeholder="Enter job description to understand scoring..."></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="explainRankingFromCard()">
+                    <i class="fas fa-question-circle"></i> Explain Score
+                </button>
+                <div style="margin-top: 15px; padding: 10px; background: #f0f0f0; border-radius: 8px;">
+                    <small><i class="fas fa-info-circle"></i> Understand WHY a candidate got their score</small>
+                </div>
+            </div>
+
+            <!-- Export & Reports Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <div class="card-title">Export & Reports</div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-briefcase"></i> Job Description (for export)</label>
+                    <textarea id="exportJobDesc" rows="2" placeholder="Enter job description to export rankings..."></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="exportToCSV()">
+                    <i class="fas fa-download"></i> Export Rankings to CSV
+                </button>
+                <button class="btn btn-secondary" onclick="refreshCandidates()" style="margin-top: 10px;">
+                    <i class="fas fa-sync-alt"></i> Refresh All Data
+                </button>
+                <div id="dynamicStats" style="margin-top: 15px;">
+                    <div class="stat-card" style="padding: 10px;">
+                        <i class="fas fa-chart-line"></i>
+                        <div>
+                            <div class="stat-value" id="rankingsCount">0</div>
+                            <div class="stat-label">Rankings Performed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <div class="results-header">
+                <div class="results-title">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Results Dashboard</span>
+                </div>
+                <div>
+                    <span id="resultStats"></span>
+                </div>
+            </div>
+            <div id="resultsContent"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

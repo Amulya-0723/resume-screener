@@ -1,0 +1,20 @@
+Name: Sarah Johnson
+Email: sarah@example.com
+
+Summary:
+Senior Python Developer with 5 years experience in machine learning and cloud computing.
+
+Skills:
+- Python, Java, SQL
+- Django, Flask, FastAPI
+- TensorFlow, scikit-learn
+- AWS, Docker, Kubernetes
+
+Experience:
+ML Engineer | DataTech (2020-2024)
+- Built recommendation systems serving 1M+ users
+- Developed REST APIs with FastAPI
+- Deployed models on AWS SageMaker
+
+Education:
+MS in Computer Science, MIT
